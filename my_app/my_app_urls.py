@@ -11,5 +11,9 @@ urlpatterns = [
     path("category/index",category_views.index),
     path("category/show",category_views.show),
     path("category/create",category_views.create),
-]
+    path("category/delete_by_id/<id>", category_views.delete_by_id),
+    path("category/edit_by_id/<id>", category_views.edit_by_id),
+    path("category/update_by_id/<id>", category_views.update_by_id)
+    ]
+
 
