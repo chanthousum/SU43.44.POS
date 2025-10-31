@@ -11,9 +11,9 @@
                         <h3 class="box-title">
                             <a href="/category/show">Add Category</a>
                             {% if messages %}
-                            	{% for message in messages %}
-                            		  <span style="margin-left:40px;color:red;">{{ message }}</span>
-                            	{% endfor %}
+                                {% for message in messages %}
+                                    <span style="margin-left:40px;color:red;">{{ message }}</span>
+                                {% endfor %}
 
                             {% endif %}
 
@@ -35,9 +35,15 @@
                                     <td>{{ item.id }}</td>
                                     <td>{{ item.category_name }}</td>
                                     <td>
-                                        <a href="/category/edit_by_id/{{ item.id }}" class="glyphicon glyphicon-pencil btn btn-primary">Edit</a>
+                                     {% if perms.my_app.view_category %}
+                                        <a href="/category/edit_by_id/{{ item.id }}"
+                                           class="glyphicon glyphicon-pencil btn btn-primary">Edit</a>
+                                    {% endif %}
                                         <a class="glyphicon glyphicon-eye-open btn btn-success">View</a>
-                                        <a href="/category/delete_by_id/{{ item.id }}" class="glyphicon glyphicon-trash btn btn-danger">Delete</a>
+                                        {% if perms.my_app.delete_category %}
+                                            <a href="/category/delete_by_id/{{ item.id }}"
+                                               class="glyphicon glyphicon-trash btn btn-danger">Delete</a>
+                                        {% endif %}
                                     </td>
                                 </tr>
 

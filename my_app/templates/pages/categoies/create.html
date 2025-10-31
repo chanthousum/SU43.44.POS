@@ -30,10 +30,11 @@
                                     <input type="text" name="category_name" class="form-control" placeholder="Enter category name ">
                                 </div>
                             </div>
-
                             <div class="form-group">
                                 <div class="col-sm-offset-2 col-sm-10">
+                                     {% if perms.my_app.add_category %}
                                     <button type="submit" class="btn btn-primary">Create</button>
+                                    {% endif %}
                                     <a href="/category/index" class="text-primary">Category Lists</a>
                                 </div>
                             </div>

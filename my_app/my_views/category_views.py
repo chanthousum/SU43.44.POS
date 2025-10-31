@@ -1,5 +1,6 @@
 from unicodedata import category
 
+from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 
 from django.contrib import messages
@@ -7,6 +8,7 @@ from django.http import HttpResponse
 from django.shortcuts import render, redirect
 from my_app.models import Category
 # Create your views here.
+@login_required(login_url="/login/")
 def index(request):
     if request.method == "POST":
         category=Category()
@@ -23,8 +25,10 @@ def index(request):
         page_obj = paginator.get_page(page_number)
         data={"categories":page_obj,"count_item":categories.count()}
     return render(request, "pages/categoies/index.html", context=data)
+@login_required(login_url="/login/")
 def show(request):
     return render(request,"pages/categoies/create.html")
+@login_required(login_url="/login/")
 def create(request):
     category=Category()
     category.category_name=request.POST['category_name']
@@ -33,15 +37,18 @@ def create(request):
     if(category.pk):
         messages.success(request, "Category created successfully")
     return redirect("/category/show")
+@login_required(login_url="/login/")
 def delete_by_id(request,id):
     category=Category.objects.get(pk=id)
     category.delete()
     messages.success(request, "Category deleted successfully")
     return redirect("/category/index")
+@login_required(login_url="/login/")
 def edit_by_id(request,id):
     category=Category.objects.get(pk=id)
     data={"category":category}
     return render(request,"pages/categoies/edit.html",context=data)
+@login_required(login_url="/login/")
 def update_by_id(request,id):
     category_existing=Category.objects.get(pk=id)
     category_existing.category_name=request.POST['category_name']
