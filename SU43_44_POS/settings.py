@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-1_(z^1ozkt=^11tymmvl(34rkzzewk#d5-3d430pu6k+1_rfsf
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["*"]
+ALLOWED_HOSTS = ["*","13.211.132.47"]
 
 
 # Application definition
@@ -80,8 +80,8 @@ DATABASES = {
         'NAME': 'SU43_44_POS_DB',
         'USER': 'postgres',
         'PASSWORD': 'Password123@',
-        'HOST': 'localhost',
-        'PORT': '5434',
+        'HOST': 'db',
+        'PORT': '5432',
     }
 }
 import os
